@@ -1879,6 +1879,13 @@ html.thm-dark body {
 .thm-root.dark:has(> .side){background-color:#24231F !important}
 .nav a:not(.on)+a:not(.on)::before{content:"";position:absolute;left:14px;right:14px;top:-3px;height:1px;background:rgba(43,42,38,.09);pointer-events:none}
 .thm-root.dark .nav a:not(.on)+a:not(.on)::before{background:rgba(236,232,223,.08)}
+/* 사이드바 아래 내 정보(이름 역할 · 로그아웃): 한글이 글자 중간에서 꺾이지 않게 낱말 단위로만 줄을 바꾼다('상/담원' · '로그아/웃' 방지).
+   로그아웃은 줄이지도 나누지도 않고, 자리가 모자라면 이름 쪽이 낱말 사이에서만 넘어간다(한 낱말이 칸보다 길 때만 글자에서 끊는다).
+   메뉴 폭이 220px 로 줄어드는 1100px 이하에서는 좌우 여백을 빼 '홍길동 상담원' 같은 이름이 한 줄에 들어가게 한다. */
+.side>.me{gap:8px;word-break:keep-all}
+.side>.me>b{min-width:0;overflow-wrap:anywhere}
+.side>.me>a{flex:none;white-space:nowrap}
+@media (max-width:1100px){.side>.me{padding-left:0;padding-right:0}}
 @media (max-width:900px){.side{position:relative;height:auto;overflow:visible;align-self:stretch}}
 /* ===== 반응형 · 휴대폰 / 태블릿 ===== */
 img,video,canvas{max-width:100%;height:auto}
